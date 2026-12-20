@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en-GB"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src https://n2dyzit6e56ajocyqghad2qsbq0jfooh.lambda-url.eu-west-1.on.aws; base-uri 'none'; form-action 'none'"><meta name="same-end-control-origin" content="https://n2dyzit6e56ajocyqghad2qsbq0jfooh.lambda-url.eu-west-1.on.aws">
+<title>Free and Plus plans · Same End</title>
+<link rel="icon" href="/favicon.ico">
+<style>
+@font-face{font-family:Atkinson;font-display:swap;src:url('/fonts/atkinson-hyperlegible-latin-400-normal.woff2')}
+@font-face{font-family:Atkinson;font-display:swap;font-weight:700;src:url('/fonts/atkinson-hyperlegible-latin-700-normal.woff2')}
+@font-face{font-family:Barlow;font-display:swap;font-weight:800;src:url('/fonts/barlow-condensed-latin-800-normal.woff2')}
+:root{--paper:#f7f5ef;--ink:#211e22;--card:#fffdf8;--line:#d9d3c9;--soft:#645b5b;--red:#a83627;--green:#146049;--btn:#ff916f;--ring:#de6143;--wash:#f4eee5;--lift:0 12px 30px #321a100a;font:17px/1.4 Atkinson,system-ui,sans-serif;background:var(--paper);color:var(--ink)}
+@media(prefers-color-scheme:dark){:root{--paper:#161519;--card:#252329;--ink:#fffaf2;--line:#514b50;--soft:#d0c6c6;--red:#ff9d83;--green:#9dddc4;--wash:#353039}}
+*{box-sizing:border-box}body{margin:0}main,header,footer{width:min(1060px,calc(100% - 48px));margin:auto}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+[hidden]{display:none!important}header{min-height:78px}a{color:inherit;text-underline-offset:4px}a:hover{text-decoration-thickness:2px}button,input,select{font:inherit;color:inherit}
+button,.cta{cursor:pointer}button{border:none;background:none;padding:0}button:disabled{cursor:wait;opacity:.55}
+:focus-visible{outline:3px solid var(--ring);outline-offset:4px}p,h1,h2,h3,ul{margin:0}h1,h2,h3{line-height:1.02}h1,h2,.price{font-family:Barlow,Impact,sans-serif;font-weight:800}
+.logo{display:inline-flex;align-items:center;gap:7px;font-weight:bold;letter-spacing:-1.3px;font-size:27px;text-decoration:none}.logo b,.logo svg{color:var(--red)}
+nav{display:flex;align-items:center;gap:24px}nav a,nav button,button.link{color:var(--red);font-weight:bold;text-decoration:underline;text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center}nav a{color:var(--ink);text-decoration:none}nav a:hover{color:var(--red)}
+.hero{position:relative;isolation:isolate;overflow:hidden;border-radius:24px;color:#fffaf3;background:#241915 url('/photos/listening-room-1600.webp') center 49%/cover;padding:34px 40px;min-height:240px;display:grid;align-content:center}
+.hero:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,#211619f7 0%,#1f1416e6 28%,#21161766 58%,transparent 80%)}
+.eyebrow{text-transform:uppercase;letter-spacing:2px;font-weight:700;font-size:13px;color:var(--red)}.hero .eyebrow{color:#ffad92}
+h1{font-size:clamp(43px,5.4vw,68px);letter-spacing:-1.1px;margin:9px 0 12px}.hero p:last-child{max-width:45ch;font-size:18px;line-height:1.32}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-block:20px}
+.plan,.panel{border:1px solid var(--line);border-radius:22px;background:var(--card);padding:28px 32px;box-shadow:var(--lift);min-width:0}.plan{display:flex;flex-direction:column}
+.plus{background:#222329;color:#fffaf2;--ink:#fffaf2;--line:#504d51;--soft:#e2dbdb;--green:var(--btn);border-color:#222329}
+h2{font-size:42px}h2 span{color:var(--btn)}.plan h2{margin-bottom:6px}.summary{color:var(--soft);font-size:18px}
+ul{list-style:none;padding:0;display:grid;gap:10px;margin:20px 0}li{position:relative;padding-left:31px;line-height:1.32}
+li:after{position:absolute;content:"";left:4px;top:5px;width:12px;height:6px;border:solid var(--green);border-width:0 0 2.5px 2.5px;transform:rotate(-46deg)}
+.offer{margin-top:auto;border-top:1px solid var(--line);padding-top:15px}.price{font-size:38px;line-height:1.1;letter-spacing:-.5px}.terms{color:var(--soft);margin:6px 0 18px;min-height:2.7em;font-size:16px}
+.cta{display:inline-flex;min-height:48px;align-items:center;justify-content:center;gap:12px;text-align:center;padding:11px 19px;border-radius:12px;font-weight:bold;background:var(--btn);color:#22191a;text-decoration:none;border:1px solid transparent}
+.cta:hover{background:#ffab91}.outline,.free .cta{color:var(--ink);border-color:var(--line);background:transparent}.outline:hover,.free .cta:hover{background:var(--wash)}
+.plan .cta{width:100%}.panel{margin-top:20px;scroll-margin:18px}.panel h2{margin:6px 0 10px}.panel p{max-width:66ch}
+#manage{border-top:5px solid var(--green)}.muted,small{color:var(--soft);font-size:16px}.details{margin-top:17px}.details p{margin-top:8px}
+form{margin-top:18px;max-width:675px}form .row{justify-content:flex-start;align-items:stretch;gap:10px}
+input{background:var(--paper);border:1.5px solid var(--soft);border-radius:10px;padding:9px 13px;min-width:0;max-width:100%;font-size:20px;text-transform:uppercase;letter-spacing:1px;flex:1 1 200px}
+label{display:block;font-weight:700;margin-bottom:6px}#mode{margin-top:12px}#return{margin-top:19px}
+details{border-top:1px solid var(--line);padding:14px 0}details:last-child{padding-bottom:0}summary{cursor:pointer;font-size:18px;font-weight:700;padding:4px 0}details .cta{margin-top:14px}
+#feedback:not(:empty){background:var(--card);border-radius:12px;border-left:5px solid var(--green);padding:14px 19px;margin-top:16px}
+#feedback[data-error=true]:not(:empty){border-color:var(--red)}#feedback{scroll-margin:16px}
+#pair-key{letter-spacing:1.8px;font-size:clamp(19px,4vw,30px);font-weight:bold;margin:14px 0 4px;overflow-wrap:anywhere}
+#cancel-confirm{margin-top:14px}.choice[aria-pressed=true]{color:var(--green);border:2px solid var(--green)}.choice[aria-pressed=true]:before{content:"✓";font-weight:bold}
+#details{margin:26px 0 14px}#details p{max-width:72ch;margin:8px 0 6px;color:var(--soft)}#details h2{font-size:31px;margin-bottom:18px}
+footer{padding:18px 0 38px;margin-top:20px;border-top:1px solid var(--line);font-size:16px;color:var(--soft)}
+@media(max-width:800px){.plan,.panel{padding:23px}.plans{gap:14px}.hero{min-height:210px;padding:29px}.hero p:last-child{max-width:33ch}.terms{min-height:4.1em}.plan h2{font-size:37px}}
+@media(max-width:680px){main,header,footer{width:calc(100% - 30px)}header{min-height:66px;gap:6px}.logo{font-size:23px;gap:4px}.logo svg{width:32px}nav{gap:10px;font-size:16px}nav a{display:none}
+.hero{background-image:url('/photos/listening-room-960.webp');background-position:76% center;min-height:251px;align-content:end;padding:22px;border-radius:18px}
+.hero:before{background:linear-gradient(0deg,#181116f7,#1a1115b8 56%,#2116190d 96%)}h1{font-size:clamp(35px,8.4vw,44px);letter-spacing:-.6px}.hero p:last-child{font-size:17px;max-width:36ch}
+.plans{grid-template-columns:1fr;gap:14px;margin-block:14px}.plan,.panel{padding:20px;border-radius:18px}.panel h2{font-size:35px}ul{margin:16px 0;gap:9px}
+.terms{min-height:0}.summary{font-size:17px}form .row>*{width:100%}.cta{padding:10px 15px}.row{gap:10px}.offer{padding-top:12px}
+footer{padding-bottom:28px}.price{font-size:34px}}
+</style>
+</head><body>
+<header>
+<a class="logo" href="/" aria-label="Same End home"><svg width="40" height="32" viewBox="0 0 40 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4.5"><rect x="3" y="10" width="20" height="15" rx="5" transform="rotate(-16 13 18)"/><rect x="17" y="6" width="20" height="15" rx="5" transform="rotate(16 27 14)"/></svg><span>same<b>end</b></span></a>
+<nav><a href="/">Back to rooms</a><button type="button" id="shortcut" hidden>Have a code?</button></nav>
+</header>
+<main>
+<section class="hero" id="intro">
+<p class="eyebrow">Compare plans</p>
+<h1>Who’s coming over?</h1>
+<p>Invite the people you’d have round to watch together. Share a favourite film, a match or a moment from home. Guests join free.</p>
+</section>
+<p id="feedback" role="status" tabindex="-1"></p><button type="button" class="link" id="retry" hidden>Check my plan again</button>
+<section id="manage" class="panel" hidden aria-labelledby="active-title">
+<p class="eyebrow">Your membership</p>
+<h2 id="active-title" tabindex="-1">Same End Plus is yours</h2>
+<p id="end-date"></p>
+<a href="/" id="return" class="cta">Start a room</a>
+<div class="details">
+<details id="quality" open><summary>Picture for your next room</summary>
+<p>540p is a good place to start. Try 720p for finer detail on a fast connection.</p>
+<button class="choice cta outline" data-height="540" type="button">540p</button>
+<button class="choice cta outline" data-height="720" type="button">720p</button>
+</details>
+<details id="share-device"><summary>Use Plus on another device</summary>
+<p>Open sameend.com/plans/ on your other device. Choose <strong>Link a device</strong> and enter this one-use code. You’ll keep the same end date.</p>
+<button type="button" id="make-pair" class="cta outline">Get a device code</button>
+<p id="pair-key" hidden></p><p id="pair-help" class="muted"></p>
+</details>
+<details id="cancel"><summary>Cancel Plus</summary>
+<p>There’s no payment to stop. Cancelling ends your free month on all linked devices now. You keep your free rooms and chat. You can’t restart this month with the same code.</p>
+<button type="button" class="link" id="cancel-now">End Plus now</button>
+<div id="cancel-confirm" hidden><p>End Plus on all your devices?</p>
+<button type="button" class="cta outline" id="keep">Keep Plus</button> <button type="button" class="cta" id="confirm">Yes, cancel Plus</button></div>
+</details>
+</div>
+</section>
+<section id="chooser" class="plans" aria-label="Choose a plan">
+<article class="plan free">
+<h2>Free</h2><p class="summary">For getting everyone together.</p>
+<ul>
+<li>Start a private room and invite friends with a link.</li>
+<li>Share your screen, a camera or a video file in a standard 360p picture.</li>
+<li>Chat, make video calls and keep highlights from the moments you love.</li>
+</ul>
+<div class="offer"><p><span class="price">£0</span> &nbsp;per month</p>
+<p class="terms">No subscription for you or your guests.</p>
+<a class="cta" href="/">Use Same End free</a></div>
+</article>
+<article class="plan plus">
+<h2>Same End <span>Plus</span></h2><p class="summary">For the whole room to get a closer look.</p>
+<ul>
+<li>Everything in Free, with a sharper shared picture in 540p or up to 720p.</li>
+<li>Fill a laptop or phone screen and open chat without leaving the action.</li>
+<li>One host unlocks the bigger view for everyone in the room.</li>
+</ul>
+<div class="offer"><p><span class="price">£3.99</span> &nbsp;a month per host</p>
+<p class="terms">With a code, your first month is free. No card. You return to Free automatically.</p>
+<button type="button" id="join" class="cta" disabled>Join Plus with a code <span aria-hidden="true">→</span></button>
+</div>
+</article>
+</section>
+<section id="redeem" class="panel" hidden aria-labelledby="form-title">
+<p class="eyebrow">Same End Plus</p><h2 id="form-title">Your first month is free</h2>
+<p id="explain">Enter your promo code on this device. No sign-in or card. You can cancel anytime and you’ll never be charged automatically.</p>
+<form id="code-form" autocomplete="off">
+<label for="code">Promo code</label>
+<div class="row"><input id="code" type="text" required maxlength="48" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-describedby="explain"><button type="submit" class="cta" id="apply">Start my free month</button></div>
+<p id="problem" role="alert"></p>
+</form>
+<p class="muted" id="saving">Use your usual browser. Clearing its site data removes your access on this device.</p>
+<button type="button" class="link" id="mode">Link a device instead</button>
+</section>
+<p id="availability">Plus is currently available by invitation. Already using Plus on another screen? <button type="button" class="link" id="link" disabled>Link a device</button></p>
+<noscript>Turn on JavaScript to redeem a code or manage your membership.</noscript>
+<section id="details">
+<h2>Good to know</h2>
+<details><summary>Does everyone need Plus?</summary><p>Only the host needs it. Send your usual room invitation. Your guests can choose Full-screen room and use chat for free. Keep your promo code for people who want to host their own rooms.</p></details>
+<details><summary>What happens at the end of the month?</summary><p>Your room goes back to Free on the date we show you. You won’t receive a bill. If you want to pay for Plus later, you’ll need to choose a subscription separately.</p></details>
+<details><summary>Can I switch between my phone and laptop?</summary><p>Yes. On your first device, open My Plus and get a device code. Choose Link a device here on the second one. You can link up to five browsers to your membership. Pair a second device before clearing your browser data.</p></details>
+<details><summary>What affects picture quality?</summary><p>Same End adjusts the picture to the host’s connection and what the device can share. The full-screen view uses the available browser window when native full screen is unavailable. Share only what you have permission to share.</p></details>
+<details><summary>How is the room shared?</summary><p>People in the room send media to one another. For live playback, selected fragments may also pass through Bunny. Room settings explain the sharing and transcription choices. A Plus code only activates your membership.</p></details>
+</section></main>
+<footer><a href="/">← Back to Same End</a><span>Guests are always welcome for free.</span></footer>
+<script src="/plans/plans-28385ce80ab05ded.js" defer></script>
+</body></html>

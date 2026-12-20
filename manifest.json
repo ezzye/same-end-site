@@ -1,0 +1,282 @@
+{
+  "version": 1,
+  "domain": "www.sameend.com",
+  "controlOrigin": "https://n2dyzit6e56ajocyqghad2qsbq0jfooh.lambda-url.eu-west-1.on.aws",
+  "aiOrigin": "https://dldvwd3ue2of4k7qczwzuegqwe0ekock.lambda-url.eu-west-1.on.aws",
+  "appPath": "/app-90642488a4b2ecbf.js",
+  "sourceCommit": "5bd8759afb01a471ffb7afe7c1e4dfaaf776ea61",
+  "mediaLadderOrigin": "https://same-end-mk2-media-ladder-20261117-privatemedia-nptbg8s9qef6.s3.eu-west-1.amazonaws.com",
+  "webSourcePullBase": "https://sameend-test-london.b-cdn.net",
+  "assets": [
+    {
+      "path": "/index.html",
+      "bytes": 264332,
+      "sha256": "3bc2e95241c75d5b9ea60c97b382c5b044489d1f26393c1b4f7b4ad983b12b10"
+    },
+    {
+      "path": "/app-90642488a4b2ecbf.js",
+      "bytes": 5936895,
+      "sha256": "90642488a4b2ecbf9a006affd4f49b7b4d0c7efc051038d52a610b95b0f104e2"
+    },
+    {
+      "path": "/sw.js",
+      "bytes": 624,
+      "sha256": "981a37284c9ae241452f804f574d6f3fc0ac479f1d48a5dfb35a5eba44d19680"
+    },
+    {
+      "path": "/rooms/index.html",
+      "bytes": 7125,
+      "sha256": "68b687d762bb9a0bc02aa70e6a399a10ee57c45981fce8b4a14cb5ac4f3a873d"
+    },
+    {
+      "path": "/rooms/search-116840700fe90940.js",
+      "bytes": 12482,
+      "sha256": "116840700fe90940cecc879dd048747318c4c474e4f7618d2f2e5fe7ea484675"
+    },
+    {
+      "path": "/robots.txt",
+      "bytes": 45,
+      "sha256": "7a2c11258de2b61225af6f2a82b6341baa79f643b0c99d706301ed57ffde0887"
+    },
+    {
+      "path": "/sitemap.xml",
+      "bytes": 161,
+      "sha256": "6282f36e15365ee396b83a1da994d1dc14e11b136dc1573af28cc6794d879b05"
+    },
+    {
+      "path": "/rendition/small-video-d748f0fb4146143f.js",
+      "bytes": 1075120,
+      "sha256": "d748f0fb4146143f8046a623f4b07baf1f95f548b21eed8ffd5ae56babc1cf94"
+    },
+    {
+      "path": "/fonts/atkinson-hyperlegible-latin-400-normal.woff2",
+      "bytes": 17208,
+      "sha256": "d64ba838ef5472bba248620ec4fd8b5aa7cf0db2908e0bb230600caf279ba7bc"
+    },
+    {
+      "path": "/fonts/atkinson-hyperlegible-latin-400-italic.woff2",
+      "bytes": 18292,
+      "sha256": "bc8825fd435d4aa8e31449937826d583a7daaae15a83832c91b38375131ebf08"
+    },
+    {
+      "path": "/fonts/atkinson-hyperlegible-latin-700-normal.woff2",
+      "bytes": 17524,
+      "sha256": "140e2bd25a7315c8a062508391426b0d8c3297400c947b8d847be28f73a199f0"
+    },
+    {
+      "path": "/fonts/barlow-condensed-latin-700-normal.woff2",
+      "bytes": 22444,
+      "sha256": "3787a5a419171630e6890cfa47c4da067474d005cd0ff8dc11ec090fdc3ee2b8"
+    },
+    {
+      "path": "/fonts/barlow-condensed-latin-800-normal.woff2",
+      "bytes": 22464,
+      "sha256": "2515494e8cc2ca07c86ea78766cfa104b796aa6ed5d66821c01d51dbb0b52bce"
+    },
+    {
+      "path": "/photos/listening-room-1600.webp",
+      "bytes": 45894,
+      "sha256": "b11b4ce166e1fa73ab5a33a9739a7e4dc67666f98073754ba30181fd350f5f0e"
+    },
+    {
+      "path": "/photos/listening-room-960.webp",
+      "bytes": 12016,
+      "sha256": "a095e376f5c3282e7169a7213a181cc0f89dedbe64b0b84616b245ad689fc805"
+    },
+    {
+      "path": "/photos/behind-the-crowd-1600.webp",
+      "bytes": 140018,
+      "sha256": "690cfeb10742be74e71cb31133054c6a50a5d4f049fc9b19870a89feae7597b3"
+    },
+    {
+      "path": "/photos/behind-the-crowd-960.webp",
+      "bytes": 70046,
+      "sha256": "2592eb9fd6486405c083761e7b31ce01f79fc3412ccd597cc5bb7bf984767b7c"
+    },
+    {
+      "path": "/photos/floodlit-stadium-1600.webp",
+      "bytes": 202756,
+      "sha256": "af303032dcef5e723bd7b4111577b9101ece5c5236e01b3b70567f5e80650520"
+    },
+    {
+      "path": "/photos/floodlit-stadium-960.webp",
+      "bytes": 89286,
+      "sha256": "5f79a83802a817297731fee2052846b7b0d3c12042ccf94883db97022ad63bc3"
+    },
+    {
+      "path": "/photos/supporters-flags-1600.webp",
+      "bytes": 64410,
+      "sha256": "9f8fbd36467998e7bac7f899452d8d8cebb8b52e1f63a160a778246f600968a0"
+    },
+    {
+      "path": "/photos/supporters-flags-960.webp",
+      "bytes": 32858,
+      "sha256": "45d96389299be8ae42ccfa61a141bcb9603cc6a2676420c655f398e390dbcea5"
+    },
+    {
+      "path": "/app.webmanifest",
+      "bytes": 481,
+      "sha256": "76f968edefcdc2c6d9018b64b4b6988f0c0346f584215a721d3b238e36bbb3a7"
+    },
+    {
+      "path": "/icons/app-180.png",
+      "bytes": 5448,
+      "sha256": "1805a8925696090f6c861479d04469655e9e0d0f5f9a2e82708603e918238a89"
+    },
+    {
+      "path": "/icons/app-192.png",
+      "bytes": 5688,
+      "sha256": "059c5ac8c4de07afd356892fbaa9da23a717c97ca1f5eac09da559a512d50bbf"
+    },
+    {
+      "path": "/icons/app-512.png",
+      "bytes": 16059,
+      "sha256": "ea8f1bfecb7fa2eecdc042289fee8aeb194f030f0bb0051effc306e07bc0e5b6"
+    },
+    {
+      "path": "/notify/sw.js",
+      "bytes": 3128,
+      "sha256": "bf0787fe9159bfbd1bc275dc753afef2dc3ee4118cc8bb1cd3625811ee1ce697"
+    },
+    {
+      "path": "/favicon.ico",
+      "bytes": 5250,
+      "sha256": "8fd003b469e0e3831132761ba4e4d221eae9a0cf235dfb01d43ecd7509f71fbe"
+    },
+    {
+      "path": "/favicon-8fd003b469e0e383.ico",
+      "bytes": 5250,
+      "sha256": "8fd003b469e0e3831132761ba4e4d221eae9a0cf235dfb01d43ecd7509f71fbe"
+    },
+    {
+      "path": "/sample/wattens-v1.jpg",
+      "bytes": 107496,
+      "sha256": "abb6c2344e644476daba5f72ab41a9c63ff1498ed1efba74b6d5562cde46e511"
+    },
+    {
+      "path": "/sample/whistle-v1.mp4",
+      "bytes": 785728,
+      "sha256": "8ea50f21695a5a6ca1920bd8051c969ce944bc46d1b93befc1514cd69ec963e2"
+    },
+    {
+      "path": "/sample/last-kick-v1.mp4",
+      "bytes": 1364609,
+      "sha256": "ac10b3aaa45cdaa39a2b19babe618d7808c283eae3306aea86c49b4e870617ec"
+    },
+    {
+      "path": "/asr/same-end-asr-9331b0cd503a.js",
+      "bytes": 11668,
+      "sha256": "9331b0cd503a8f36c6bb962ad2b373793dc42f7e7e91cd3f2c1c68bcb0a00432"
+    },
+    {
+      "path": "/asr/same-end-asr-7380023d6c17.wasm",
+      "bytes": 1228122,
+      "sha256": "7380023d6c177b663be26c7e497610499b87814926c9977de581597f58d91bf9"
+    },
+    {
+      "path": "/asr/same-end-asr-7aa36f392106.js",
+      "bytes": 11614,
+      "sha256": "7aa36f392106d2902734321aa09636379c8d50840385e3bf1c6684abe5c8f5f2"
+    },
+    {
+      "path": "/asr/same-end-asr-f6b7434fe7ba.wasm",
+      "bytes": 1228142,
+      "sha256": "f6b7434fe7bade5ed76d5604bda3b8f1b804d92bf6857c70eebe8a2b51252f0f"
+    },
+    {
+      "path": "/asr/transcription-worker-v2.js",
+      "bytes": 11931,
+      "sha256": "1b73be775f24a2577b77f9ef91ee1d77840e75951363d18c1bb346fe27c1f0f6"
+    },
+    {
+      "path": "/asr/transcription-worker-v1.js",
+      "bytes": 8856,
+      "sha256": "f99016ec9556fe1ea3100dcef0e83a48616c12cf772d03034ca3ca578e18e4a8"
+    },
+    {
+      "path": "/asr/transcription-audio-worklet-v1.js",
+      "bytes": 1337,
+      "sha256": "521fa0feb4a26c8a952bf9b02501f1ce2fb522e520269a0633a441a59647d0a9"
+    },
+    {
+      "path": "/asr/tiny-en-q5_1-c77c5766-00.bin",
+      "bytes": 4194304,
+      "sha256": "1f1ac551e2d7b6d974ca05cbf557173d9d161619e0368dad0845b9df81e9849f"
+    },
+    {
+      "path": "/asr/tiny-en-q5_1-c77c5766-01.bin",
+      "bytes": 4194304,
+      "sha256": "d15a8bfbe7a1223285bcd6aeb261a5d1cf006baf0e096b82e64cfbaa421ed223"
+    },
+    {
+      "path": "/asr/tiny-en-q5_1-c77c5766-02.bin",
+      "bytes": 4194304,
+      "sha256": "4db565001e5e20306eb0575851170254e8059d5c11a8d1450fda084c5acd31a9"
+    },
+    {
+      "path": "/asr/tiny-en-q5_1-c77c5766-03.bin",
+      "bytes": 4194304,
+      "sha256": "706a21acb580dd31617af05abe85a515a2c6880734afc73c5988302256b7e3b8"
+    },
+    {
+      "path": "/asr/tiny-en-q5_1-c77c5766-04.bin",
+      "bytes": 4194304,
+      "sha256": "74e92edb8164a6cb6cc2b03dc87101d6c5483d93224176c95f579ffc95311556"
+    },
+    {
+      "path": "/asr/tiny-en-q5_1-c77c5766-05.bin",
+      "bytes": 4194304,
+      "sha256": "aa9fce4a96bcb68b2609851f5eac9b3d3969beda335d5335b33b7ab22fbf1dda"
+    },
+    {
+      "path": "/asr/tiny-en-q5_1-c77c5766-06.bin",
+      "bytes": 4194304,
+      "sha256": "23ee3abb18edbedc258eb484b156de15eb72ddc95081965c0b93c6819a06f89d"
+    },
+    {
+      "path": "/asr/tiny-en-q5_1-c77c5766-07.bin",
+      "bytes": 2806027,
+      "sha256": "6bcf1b0548c0fa373cd6f690da1fa911130c68a03eff6a01c4c9c19e283aac32"
+    },
+    {
+      "path": "/asr/NOTICE.txt",
+      "bytes": 64016,
+      "sha256": "1be3b275529b04f6a4c875073b40a87e7a10751b7ce2b5b26704d5e2798969e0"
+    },
+    {
+      "path": "/ocr/screen-reading-engine-v1.js",
+      "bytes": 2577,
+      "sha256": "8b409a0f722a9ad4dc8578e3f970184eece04c0e19a2a4e3b115d8afae468416"
+    },
+    {
+      "path": "/ocr/screen-reading-engine-v2.js",
+      "bytes": 2577,
+      "sha256": "8b409a0f722a9ad4dc8578e3f970184eece04c0e19a2a4e3b115d8afae468416"
+    },
+    {
+      "path": "/ocr/tesseract-worker-38645599.js",
+      "bytes": 111162,
+      "sha256": "38645599043239c0eb6db08a6504a92dcdc292200535f3e9339cd77c4443b842"
+    },
+    {
+      "path": "/ocr/core/tesseract-core-simd-lstm.wasm.js",
+      "bytes": 3954569,
+      "sha256": "9d7c43fb206dc9f48475228b46bf35f888fa9e6259da2e67d5a75c77049f2dc7"
+    },
+    {
+      "path": "/ocr/core/tesseract-core-lstm.wasm.js",
+      "bytes": 3954181,
+      "sha256": "775a35df6f2ae100e02609443e6bd5cafcd07983dd6175454ca4a432a7730687"
+    },
+    {
+      "path": "/ocr/lang/eng.traineddata.gz",
+      "bytes": 2952873,
+      "sha256": "45b4cb346724ac1774f1c36f42f182b887bcdb28ebe63e6fff90ac41f3fcff91"
+    },
+    {
+      "path": "/ocr/NOTICE.txt",
+      "bytes": 23221,
+      "sha256": "734c976deef10c5251c17244f2cb400534ce3d09b41e1f3fbf3892a2104b5843"
+    }
+  ]
+}

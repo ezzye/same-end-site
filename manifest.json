@@ -3,20 +3,20 @@
   "domain": "www.sameend.com",
   "controlOrigin": "https://n2dyzit6e56ajocyqghad2qsbq0jfooh.lambda-url.eu-west-1.on.aws",
   "aiOrigin": "https://dldvwd3ue2of4k7qczwzuegqwe0ekock.lambda-url.eu-west-1.on.aws",
-  "appPath": "/app-ea8cd10ffa9f13d1.js",
-  "sourceCommit": "546be41010c4cd6d417e061b384ad9143326f3cb",
+  "appPath": "/app-a06bcd05cb209dd1.js",
+  "sourceCommit": "33892a0963dbae69992875cbcea1f693ccdfe86a",
   "mediaLadderOrigin": "https://same-end-mk2-media-ladder-20261117-privatemedia-nptbg8s9qef6.s3.eu-west-1.amazonaws.com",
   "webSourcePullBase": "https://sameend-test-london.b-cdn.net",
   "assets": [
     {
       "path": "/index.html",
       "bytes": 264963,
-      "sha256": "8be434b66711d1ae31719dc0cf5e017dff9b7dbc96e4de2941216ea1f28865b4"
+      "sha256": "16aa02e0705cf2494ce74d54a38655135ab95b470290b9abaad79f658659ceb6"
     },
     {
-      "path": "/app-ea8cd10ffa9f13d1.js",
-      "bytes": 5966619,
-      "sha256": "ea8cd10ffa9f13d1822f6261a8f7a92e278ce314f296fc08879b82300ddc6bb9"
+      "path": "/app-a06bcd05cb209dd1.js",
+      "bytes": 5968064,
+      "sha256": "a06bcd05cb209dd1ab22ba4a84dda92bac4b2fb377a1fb06592c81e83e1082b1"
     },
     {
       "path": "/sw.js",

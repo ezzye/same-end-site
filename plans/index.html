@@ -51,6 +51,25 @@ footer{padding:18px 0 38px;margin-top:20px;border-top:1px solid var(--line);font
 .plans{grid-template-columns:1fr;gap:14px;margin-block:14px}.plan,.panel{padding:20px;border-radius:18px}.panel h2{font-size:35px}ul{margin:16px 0;gap:9px}
 .terms{min-height:0}.summary{font-size:17px}form .row>*{width:100%}.cta{padding:10px 15px}.row{gap:10px}.offer{padding-top:12px}
 footer{padding-bottom:28px}.price{font-size:34px}}
+#join.link{color:#ffb19a;display:inline-flex;margin-top:6px}
+#billing,#unfinished{padding-top:18px;margin-top:16px;border-top:1px solid var(--line)}
+#billing .row,#unfinished .row{justify-content:flex-start;gap:12px}
+#availability,#manage-payments{margin-top:10px}
+#billing p,#unfinished p,#subscription-info p{max-width:64ch;margin:0 0 12px}
+#order{scroll-margin:18px;margin-block:16px}
+#order h2{margin-block:0 13px}
+#order p{margin:0 0 13px;max-width:65ch}
+#order .row{justify-content:flex-start;gap:16px}
+#supplier{border-top:1px solid var(--line);margin-top:24px;padding-top:20px;overflow-wrap:anywhere}
+#supplier p{margin-bottom:7px}
+#supplier,#supplier a{font-size:16px}
+#recovery-code{font-size:18px;letter-spacing:1px;overflow-wrap:anywhere;user-select:all;font-weight:bold}
+#recovery{margin-top:18px}
+#payment-step{margin-top:16px;padding:16px;background:var(--wash);border-radius:14px}
+#payment-step p{margin-bottom:14px}
+#manage-payments a,.plus .link{color:var(--red)}
+#subscribe{width:100%;text-align:center;justify-content:center}
+#intro[hidden],#chooser[hidden],#join[hidden],#subscribe[hidden],#billing[hidden]{display:none}
 </style>
 </head><body>
 <header>
@@ -64,6 +83,13 @@ footer{padding-bottom:28px}.price{font-size:34px}}
 <p>Invite the people you’d have round to watch together. Share a favourite film, a match or a moment from home. Guests join free.</p>
 </section>
 <p id="feedback" role="status" tabindex="-1"></p><button type="button" class="link" id="retry" hidden>Check my plan again</button>
+<section id="unfinished" hidden aria-labelledby="payment-title">
+<h2 id="payment-title" tabindex="-1">Your payment</h2>
+<p id="payment-state"></p>
+<div class="row"><button id="continue" class="cta" type="button">Continue to Stripe</button>
+<button type="button" class="link" id="abandon">Close checkout and stay on Free</button>
+<button id="refresh" class="link" type="button">Check my plan</button></div>
+</section>
 <section id="manage" class="panel" hidden aria-labelledby="active-title">
 <p class="eyebrow">Your membership</p>
 <h2 id="active-title" tabindex="-1">Same End Plus is yours</h2>
@@ -80,6 +106,24 @@ footer{padding-bottom:28px}.price{font-size:34px}}
 <button type="button" id="make-pair" class="cta outline">Get a device code</button>
 <p id="pair-key" hidden></p><p id="pair-help" class="muted"></p>
 </details>
+<details id="recovery" hidden><summary>Save a recovery code</summary>
+<p>Keep this code in a password manager in case you lose your browser. Anyone with it can take over this membership. Generating another replaces it.</p>
+<button type="button" class="cta outline" id="backup">Get a private recovery code</button>
+<p id="recovery-code" tabindex="-1" hidden></p>
+<p id="recovery-date" class="muted"></p></details>
+<div id="billing" hidden>
+<h3>Manage payments</h3>
+<p id="renewal"></p>
+<div class="row">
+<button type="button" id="pause" class="cta outline">Pause after this month</button>
+<button type="button" id="resume" class="cta outline">Keep renewing</button>
+<button type="button" id="stop" class="link">Cancel subscription</button>
+</div>
+<div id="payment-step" hidden>
+<p id="step-text" tabindex="-1"></p>
+<div class="row"><button type="button" id="step-back" class="cta outline">Go back</button>
+<button type="button" id="step-yes" class="cta">Confirm</button></div></div>
+</div>
 <details id="cancel"><summary>Cancel Plus</summary>
 <p>There’s no payment to stop. Cancelling ends your free month on all linked devices now. You keep your free rooms and chat. You can’t restart this month with the same code.</p>
 <button type="button" class="link" id="cancel-now">End Plus now</button>
@@ -108,10 +152,24 @@ footer{padding-bottom:28px}.price{font-size:34px}}
 <li>One host unlocks the bigger view for everyone in the room.</li>
 </ul>
 <div class="offer"><p><span class="price">£3.99</span> &nbsp;a month per host</p>
-<p class="terms">With a code, your first month is free. No card. You return to Free automatically.</p>
+<p class="terms" id="paid-terms" hidden>Renews monthly until you pause or cancel. Pay securely with Stripe.</p>
+<p class="terms" id="free-terms">With a code, your first month is free. No card. You return to Free automatically.</p>
+<button type="button" class="cta" id="subscribe" hidden disabled>Subscribe to Plus</button>
 <button type="button" id="join" class="cta" disabled>Join Plus with a code <span aria-hidden="true">→</span></button>
 </div>
 </article>
+</section>
+<section class="panel" id="order" aria-labelledby="order-title" hidden>
+<h2 id="order-title" tabindex="-1">Your monthly Plus plan</h2>
+<div id="monthly-summary">
+<p>Host in 540p or up to 720p with a full-screen view for everyone. Your guests join free. You need a compatible browser, internet access and permission to share your content.</p>
+<p><strong>£3.99 today, then £3.99 each month</strong> including any applicable taxes. Your subscription continues until you cancel. There’s no minimum term beyond the month you buy.</p>
+<p>Pause or cancel in My Plus before your next payment. You keep the rest of the month. Once your pause starts, we won’t restart payments unless you choose to subscribe again.</p>
+<p>By continuing you ask us to start Plus as soon as you pay. You can also withdraw within 14 days of signing up. See the cancellation details below.</p>
+</div>
+<div class="row"><button type="button" id="to-stripe" class="cta">Continue to Stripe</button>
+<button type="button" id="stay-free" class="link">Stay on Free</button></div>
+<p><a href="#subscription-info" id="terms-link">Payment and cancellation details</a> · <button id="save-order" class="link" type="button">Save plan details</button></p>
 </section>
 <section id="redeem" class="panel" hidden aria-labelledby="form-title">
 <p class="eyebrow">Same End Plus</p><h2 id="form-title">Your first month is free</h2>
@@ -124,16 +182,35 @@ footer{padding-bottom:28px}.price{font-size:34px}}
 <p class="muted" id="saving">Use your usual browser. Clearing its site data removes your access on this device.</p>
 <button type="button" class="link" id="mode">Link a device instead</button>
 </section>
-<p id="availability">Plus is currently available by invitation. Already using Plus on another screen? <button type="button" class="link" id="link" disabled>Link a device</button></p>
+<p id="availability"><span id="invitation">You can join Plus with a code.</span> Already using Plus on another screen? <button type="button" class="link" id="link" disabled>Link a device</button></p>
+<p id="restore" hidden>Lost your browser? <button id="recover" type="button" class="link">Use a recovery code</button></p>
+<p id="manage-payments" hidden><a id="portal" rel="noreferrer">Manage payments with Stripe</a> · Use your billing email to update a card, check invoices or cancel, even if you’ve lost this browser.</p>
 <noscript>Turn on JavaScript to redeem a code or manage your membership.</noscript>
 <section id="details">
 <h2>Good to know</h2>
 <details><summary>Does everyone need Plus?</summary><p>Only the host needs it. Send your usual room invitation. Your guests can choose Full-screen room and use chat for free. Keep your promo code for people who want to host their own rooms.</p></details>
-<details><summary>What happens at the end of the month?</summary><p>Your room goes back to Free on the date we show you. You won’t receive a bill. If you want to pay for Plus later, you’ll need to choose a subscription separately.</p></details>
+<details id="subscription-info" hidden><summary>How do payments, pauses and cancellations work?</summary>
+<div id="paid-information">
+<p>Unsigned Media Ltd (17046305) provides Same End Plus. Stripe takes your first payment when you subscribe, then £3.99 each month until you pause or cancel. The price covers your membership. It doesn’t include any programmes or rights to share them.</p>
+<p>Use My Plus in the browser you subscribed with to stop the next payment at any time. You’ll keep Plus until the end of the paid month. If you pause, you can undo it before that date. Once the month ends, you choose when to subscribe again. We won’t restart payments automatically.</p>
+<p>Keep your browser data and save a recovery code from My Plus. You can also pair a second device. Stripe uses your email and payment details for billing. Same End stores references to payments, device access and renewal dates. We don’t store card details. You can still manage billing by email through Stripe if you clear your browser.</p>
+<p><strong>Changed your mind?</strong> You can withdraw within 14 days of subscribing without giving a reason. Contact us using the details below. If you asked us to start straight away, you may have to pay for the part of the service you’ve used. This does not affect your statutory rights.</p>
+<p>You can write in your own words or use this form. Give your name, address, the date you subscribed and today’s date. Sign it if you send it by post. Please don’t include your card details or private codes.</p>
+<p id="cancellation-form">To Unsigned Media Ltd, I give notice that I cancel my Same End Plus subscription.</p></div>
+<a id="email-cancel" hidden>Open a cancellation email</a>
+<button type="button" class="link" id="save-plan">Save plan details</button>
+</details>
+<details><summary>What happens at the end of a free month?</summary><p>Your room goes back to Free on the date we show you. You won’t receive a bill. If you want to pay for Plus later, you’ll need to choose a subscription separately.</p></details>
 <details><summary>Can I switch between my phone and laptop?</summary><p>Yes. On your first device, open My Plus and get a device code. Choose Link a device here on the second one. You can link up to five browsers to your membership. Pair a second device before clearing your browser data.</p></details>
 <details><summary>What affects picture quality?</summary><p>Same End adjusts the picture to the host’s connection and what the device can share. The full-screen view uses the available browser window when native full screen is unavailable. Share only what you have permission to share.</p></details>
 <details><summary>How is the room shared?</summary><p>People in the room send media to one another. For live playback, selected fragments may also pass through Bunny. Room settings explain the sharing and transcription choices. A Plus code only activates your membership.</p></details>
-</section></main>
+</section>
+<section id="supplier" aria-label="Who provides Same End">
+<p>Same End is provided by <a href="https://find-and-update.company-information.service.gov.uk/company/17046305" rel="noreferrer">Unsigned Media Ltd</a>, registered in England and Wales under company number 17046305.</p>
+<p id="registered" hidden></p>
+<p id="help-line" hidden>For help with payments or a complaint, email <a id="contact-link"></a>.</p>
+</section>
+</main>
 <footer><a href="/">← Back to Same End</a><span>Guests are always welcome for free.</span></footer>
-<script src="/plans/plans-28385ce80ab05ded.js" defer></script>
+<script src="/plans/plans-40641a9bc8db517a.js" defer></script>
 </body></html>

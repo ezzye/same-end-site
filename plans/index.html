@@ -36,7 +36,26 @@ li:after{position:absolute;content:"";left:4px;top:5px;width:12px;height:6px;bor
 #manage{border-top:5px solid var(--green)}.muted,small{color:var(--soft);font-size:16px}.details{margin-top:17px}.details p{margin-top:8px}
 form{margin-top:18px;max-width:675px}form .row{justify-content:flex-start;align-items:stretch;gap:10px}
 input{background:var(--paper);border:1.5px solid var(--soft);border-radius:10px;padding:9px 13px;min-width:0;max-width:100%;font-size:20px;text-transform:uppercase;letter-spacing:1px;flex:1 1 200px}
-label{display:block;font-weight:700;margin-bottom:6px}#mode{margin-top:12px}#return{margin-top:19px}
+label{display:block;font-weight:700;margin-bottom:6px}#mode{margin-top:12px}
+.member-actions{margin-top:19px;justify-content:flex-start;gap:10px}
+#show-qr svg{width:21px;height:21px;flex:none;fill:currentColor}
+#scan{color:var(--ink);background:var(--card);padding:0;width:min(440px,calc(100% - 24px));max-width:none;max-height:calc(100dvh - 28px);overscroll-behavior:contain;border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 90px #0003}
+#scan::backdrop{background:#151419b8}
+html:has(#scan[open]){overflow:hidden}
+.scan-body{padding:14px clamp(18px,5vw,30px) 22px;text-align:center}
+.scan-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#scan-close{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;margin-right:-9px;color:var(--ink)}
+#scan-close:hover{background:var(--wash)}
+#scan-title{font-size:clamp(31px,8vw,38px);margin:9px 0 12px;text-wrap:balance;outline:none}
+#scan-text{max-width:36ch;margin:auto;text-wrap:pretty}
+#scan-qr{display:block;margin:18px auto 14px;width:min(264px,100%);height:auto;border-radius:12px;box-shadow:0 0 0 1px var(--line);image-rendering:pixelated;forced-color-adjust:none}
+#scan-digits{margin:20px auto 14px;padding:14px 0;border-radius:14px;background:var(--wash);font:bold 52px/1.1 Atkinson,system-ui,sans-serif;letter-spacing:.16em;text-indent:.16em;font-variant-numeric:tabular-nums}
+#scan-note{margin:15px auto 0;font-size:16px;color:var(--soft)}
+#scan-action{width:100%;margin-top:20px}
+#scan-typed{margin:8px auto -6px}
+#scan-state{margin-top:10px;color:var(--red)}
+#scan-state:empty{display:none}
+@media(max-width:420px){.member-actions .cta{width:100%}}
 details{border-top:1px solid var(--line);padding:14px 0}details:last-child{padding-bottom:0}summary{cursor:pointer;font-size:18px;font-weight:700;padding:4px 0}details .cta{margin-top:14px}
 #feedback:not(:empty){background:var(--card);border-radius:12px;border-left:5px solid var(--green);padding:14px 19px;margin-top:16px}
 #feedback[data-error=true]:not(:empty){border-color:var(--red)}#feedback{scroll-margin:16px}
@@ -94,7 +113,12 @@ footer{padding-bottom:28px}.price{font-size:34px}}
 <p class="eyebrow">Your membership</p>
 <h2 id="active-title" tabindex="-1">Same End Plus is yours</h2>
 <p id="end-date"></p>
+<div class="row member-actions">
 <a href="/" id="return" class="cta">Start a room</a>
+<button type="button" id="show-qr" class="cta outline" aria-haspopup="dialog" aria-controls="scan">
+<svg viewBox="0 0 21 21" aria-hidden="true"><path fill-rule="evenodd" d="M1 1h8v8H1zM3 3v4h4V3zm9-2h8v8h-8zm2 2v4h4V3zM1 12h8v8H1zm2 2v4h4v-4z"/><path d="M4 4h2v2H4zm11 0h2v2h-2zM4 15h2v2H4zm8-3h3v3h-3zm5 0h3v3h-3zm-5 5h3v3h-3zm3-2h2v2h-2zm2 2h3v3h-3z"/></svg>
+Link a phone</button>
+</div>
 <div class="details">
 <details id="quality" open><summary>Picture for your next room</summary>
 <p>540p is a good place to start. Try 720p for finer detail on a fast connection.</p>
@@ -102,7 +126,7 @@ footer{padding-bottom:28px}.price{font-size:34px}}
 <button class="choice cta outline" data-height="720" type="button">720p</button>
 </details>
 <details id="share-device"><summary>Use Plus on another device</summary>
-<p>Open sameend.com/plans/ on your other device. Choose <strong>Link a device</strong> and enter this one-use code. You’ll keep the same end date.</p>
+<p>Choose <strong>Link a phone</strong> above to scan a QR code. To type a code instead, open sameend.com/plans/ on your other device and choose <strong>Link a device</strong>. Both devices share one membership and end date.</p>
 <button type="button" id="make-pair" class="cta outline">Get a device code</button>
 <p id="pair-key" hidden></p><p id="pair-help" class="muted"></p>
 </details>
@@ -201,7 +225,7 @@ footer{padding-bottom:28px}.price{font-size:34px}}
 <button type="button" class="link" id="save-plan">Save plan details</button>
 </details>
 <details><summary>What happens at the end of a free month?</summary><p>Your room goes back to Free on the date we show you. You won’t receive a bill. If you want to pay for Plus later, you’ll need to choose a subscription separately.</p></details>
-<details><summary>Can I switch between my phone and laptop?</summary><p>Yes. On your first device, open My Plus and get a device code. Choose Link a device here on the second one. You can link up to five browsers to your membership. Pair a second device before clearing your browser data.</p></details>
+<details><summary>Can I switch between my phone and laptop?</summary><p>Yes. On your laptop, open My Plus and choose <strong>Link a phone</strong>. Scan the QR code with your phone’s camera and open the link. Tap <strong>Link this phone</strong>. If the numbers match, approve on your laptop.</p><p>You can also get a device code and choose <strong>Link a device</strong> here on your second browser. Up to five browsers share the same membership. You only use a promo code once.</p></details>
 <details><summary>What affects picture quality?</summary><p>Same End adjusts the picture to the host’s connection and what the device can share. The full-screen view uses the available browser window when native full screen is unavailable. Share only what you have permission to share.</p></details>
 <details><summary>How is the room shared?</summary><p>People in the room send media to one another. For live playback, selected fragments may also pass through Bunny. Room settings explain the sharing and transcription choices. A Plus code only activates your membership.</p></details>
 </section>
@@ -212,5 +236,19 @@ footer{padding-bottom:28px}.price{font-size:34px}}
 </section>
 </main>
 <footer><a href="/">← Back to Same End</a><span>Guests are always welcome for free.</span></footer>
-<script src="/plans/plans-fe97f8a772e4adee.js" defer></script>
+<dialog id="scan" aria-labelledby="scan-title" aria-describedby="scan-text">
+<div class="scan-body">
+<div class="scan-head"><p class="eyebrow">Same End Plus</p>
+<button type="button" id="scan-close" aria-label="Close device linking"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+<h2 id="scan-title" tabindex="-1"></h2>
+<p id="scan-text"></p>
+<canvas id="scan-qr" role="img" aria-label="Scan this QR code with your phone’s camera" hidden></canvas>
+<p id="scan-digits" role="status" aria-atomic="true" hidden></p>
+<p id="scan-note" hidden></p>
+<p id="scan-state" role="status"></p>
+<button id="scan-action" class="cta" type="button" hidden></button>
+<button id="scan-typed" class="link" type="button" hidden>Use a device code instead</button>
+</div>
+</dialog>
+<script src="/plans/plans-3c184ca031e53571.js" defer></script>
 </body></html>
